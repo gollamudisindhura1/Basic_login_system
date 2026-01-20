@@ -11,22 +11,25 @@ const router = express.Router()
 router.post("/register", async (req, res)=>{
     try{
         const {username, email, password} = req.body;
+        if (!username || !email || !password) {
+            return res.status(400).json({ message: "All fields are required" });
+        }
 
         //Check if the user is already exists
         const existingUser = await User.findOne({email})
         if(existingUser){
-            return res.status(400).json({message:"User already"})
+            return res.status(400).json({message:"User already exists"})
         }
         // Create User
 
-        const User = await User.create({username, email, password})
+        const newUser = await User.create({username, email, password})
 
         // Exclude password from response
 
-        const useResponse ={
-            _id: user._id,
-            username: user.username,
-            email: user.email
+        const userResponse ={
+            _id: newUser._id,
+            username: newUser.username,
+            email: newUser.email
         }
         res.status(201).json(userResponse)
     }catch(error){
@@ -42,6 +45,9 @@ router.post("/login", async (req, res)=>{
     try{
 
     const {email, password} = req.body
+    if (!email || !password) {
+            return res.status(400).json({ message: "Email and password required" });
+        }
 
     //find user
 

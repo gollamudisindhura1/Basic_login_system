@@ -7,7 +7,8 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
         trim: true,
-        message: "Username is Required!"
+        unique: true,
+        
     },
     email: {
         type: String,
@@ -28,7 +29,7 @@ userSchema.pre("save", async function(next){
     if(this.isNew || this.isModified("password")){
         this.password = await bcrypt.hash(this.password, 10)
     }
-    next();
+   // next();
 })
 
 // compare passwords
